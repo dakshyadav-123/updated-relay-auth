@@ -48,7 +48,10 @@ const ForgotPassword = () => {
     
     try {
       await mockAuthService.forgotPassword(email);
-      toast.success('OTP sent to your email');
+      // Store email in sessionStorage for page refresh persistence
+      sessionStorage.setItem('otpEmail', email);
+      sessionStorage.setItem('otpType', 'reset');
+      toast.success('If this email exists, an OTP has been sent');
       navigate('/verify-otp', { state: { email, type: 'reset' } });
     } catch (error) {
       toast.error(error.message || 'Failed to send OTP');

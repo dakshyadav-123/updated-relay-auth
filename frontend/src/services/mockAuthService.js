@@ -110,12 +110,7 @@ export const mockAuthService = {
   forgotPassword: async (email) => {
     await delay(1000);
     
-    const user = users.find(u => u.email === email);
-    if (!user) {
-      // Don't reveal if user exists
-      throw new Error('If this email exists, an OTP has been sent');
-    }
-    
+    // Always generate and send OTP (don't check if user exists for security)
     const otp = Math.floor(1000 + Math.random() * 9000).toString();
     otpStore[email] = {
       otp,
@@ -127,7 +122,7 @@ export const mockAuthService = {
     
     return {
       success: true,
-      message: 'OTP sent successfully',
+      message: 'If this email exists, an OTP has been sent',
       email
     };
   },

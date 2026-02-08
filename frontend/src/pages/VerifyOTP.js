@@ -56,11 +56,17 @@ const VerifyOTP = () => {
         // Auto login after signup
         login(result.token, result.user);
         toast.success('Account verified! Welcome to Relay');
+        // Clear sessionStorage on successful verification
+        sessionStorage.removeItem('otpEmail');
+        sessionStorage.removeItem('otpType');
         navigate('/home');
       } else if (type === 'reset') {
         // Go to reset password
         toast.success('OTP verified');
         navigate('/reset-password', { state: { email, resetToken: result.resetToken } });
+        // Clear sessionStorage after moving to reset password
+        sessionStorage.removeItem('otpEmail');
+        sessionStorage.removeItem('otpType');
       }
     } catch (error) {
       toast.error(error.message || 'Invalid OTP');

@@ -115,6 +115,9 @@ const Signup = () => {
         password: formData.password
       });
       
+      // Store email in sessionStorage for page refresh persistence
+      sessionStorage.setItem('otpEmail', email);
+      sessionStorage.setItem('otpType', 'signup');
       toast.success('Account created! OTP sent to your email');
       navigate('/verify-otp', { state: { email, type: 'signup' } });
     } catch (error) {

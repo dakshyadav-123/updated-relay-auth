@@ -14,8 +14,9 @@ const VerifyOTP = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
   
-  const email = location.state?.email;
-  const type = location.state?.type || 'signup';
+  // Try to get email from navigation state, fallback to sessionStorage
+  const email = location.state?.email || sessionStorage.getItem('otpEmail');
+  const type = location.state?.type || sessionStorage.getItem('otpType') || 'signup';
   
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
@@ -24,7 +25,8 @@ const VerifyOTP = () => {
 
   useEffect(() => {
     if (!email) {
-      navigate('/signup');
+      // Redirect to login if no email found
+      navigate('/login');
       return;
     }
     
